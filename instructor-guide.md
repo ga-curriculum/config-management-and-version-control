@@ -11,14 +11,14 @@ By the end of this session, students will be able to:
 
 ## Session Pacing Guide (120 Minutes total)
 
-| Duration | Segment | Instructor Action |
-| :--- | :--- | :--- |
-| **10 min** | **Module Overview & Introduction** | Frame the problem: Ask the class how many times they've heard or said, "It works on my machine!" when dealing with ML models. |
-| **25 min** | **The Purpose of Configuration Management** | Explain environmental drift. Draw or display the difference between Virtual Machines and Containers.  |
-| **30 min** | **Version Control for System Configurations** | Discuss treating infrastructure as code. Show a Git branching strategy specifically tailored for environment updates (e.g., updating a CUDA driver). |
-| **25 min** | **Automation Tools and Operational Risk** | Live demo of `docker-compose up`. Show multiple services (e.g., a web API, a Redis cache) starting simultaneously. |
-| **25 min** | **Lab: Environment Setup Walkthrough** | Facilitate the lab. Help students install Docker Desktop if they haven't already. Troubleshoot port conflicts. |
-| **5 min** | **Wrap-Up & Reflection** | Lead a brief discussion on why manual server intervention is a major operational risk. |
+| Duration   | Segment                                       | Instructor Action                                                                                                                                    |
+|:-----------|:----------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| **10 min** | **Module Overview & Introduction**            | Frame the problem: Ask the class how many times they've heard or said, "It works on my machine!" when dealing with ML models.                        |
+| **20 min** | **The Purpose of Configuration Management**   | Explain environmental drift. Draw or display the difference between Virtual Machines and Containers.                                                 |
+| **10 min** | **Version Control for System Configurations** | Discuss treating infrastructure as code. Show a Git branching strategy specifically tailored for environment updates (e.g., updating a CUDA driver). |
+| **20 min** | **Automation Tools and Operational Risk**     | Live demo of `docker-compose up`. Show multiple services (e.g., a web API, a Redis cache) starting simultaneously.                                   |
+| **60 min** | **Lab: Environment Setup Walkthrough**        | Facilitate the lab. Help students install Docker Desktop if they haven't already. Troubleshoot port conflicts.                                       |
+| **5 min**  | **Wrap-Up & Reflection**                      | Lead a brief discussion on why manual server intervention is a major operational risk.                                                               |
 
 ---
 
@@ -38,7 +38,6 @@ By the end of this session, students will be able to:
 * **Show the Code:** Briefly show a simple `docker-compose.yml` to demystify it. Focus on how declarative it is—you state *what* you want, not *how* to build it step-by-step.
 
 ```yaml
-version: '3.8'
 services:
   model_api:
     image: my-ml-api:1.0
@@ -66,16 +65,11 @@ services:
 
 ### Common Student Issues & Solutions
 
-* **Issue:** "Port 8000 is already in use."
-* *Solution:* This is a classic local development issue. Show them how to find the conflicting process or simply change the host port mapping in their `docker-compose.yml` (e.g., `"8080:8000"`).
-
-
-* **Issue:** Docker image builds taking too long.
-* *Solution:* If the Wi-Fi is slow, have them use pre-built images from Docker Hub rather than building complex ML images from scratch during the lab.
-
-
-* **Issue:** AI Hallucinations for Docker syntax.
-* *Solution:* If the AI gives a complex or weird answer for a Docker Compose configuration, teach students to cross-reference. "Ask the AI: *'Are you sure? Can you verify that against the official Docker Compose v3 specification?'*"
+| *Issue*                              | *Solution*                                                                                                                                                                                                                |
+|--------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Port 8000 is already in use.         | This is a classic local development issue. Show them how to find the conflicting process or simply change the host port mapping in their `docker-compose.yml` (e.g., `"8080:8000"`).                                      |
+| Docker image builds taking too long. | If the Wi-Fi is slow, have them use pre-built images from Docker Hub rather than building complex ML images from scratch during the lab.                                                                                  |
+| AI Hallucinations for Docker syntax. | If the AI gives a complex or weird answer for a Docker Compose configuration, teach students to cross-reference. "Ask the AI: *'Are you sure? Can you verify that against the official Docker Compose v3 specification?'* |
 
 
 
@@ -90,8 +84,9 @@ At the end of the lab, ask:
 
 ## Resources for the Instructor
 
-* **Reference:** [Docker Best Practices for Python Developers](https://docs.docker.com/language/python/)
-* **Reference:** [The Twelve-Factor App (Config Section)](https://12factor.net/config)
+* **Reference:** 
+  * [Docker Best Practices for Python Developers](https://docs.docker.com/language/python/)
+  * [The Twelve-Factor App (Config Section)](https://12factor.net/config)
 * **AI Prompt Bank:** Keep these handy to share with students who are stuck:
-* *"I'm getting an 'exec format error' when running my Docker container. What does this mean and how do I fix it for an ARM-based Mac?"*
-* *"Write a Dockerfile for a Python 3.9 FastAPI application that installs dependencies from a requirements.txt file and exposes port 80."*
+  * *"I'm getting an 'exec format error' when running my Docker container. What does this mean and how do I fix it for an ARM-based Mac?"*
+  * *"Write a Dockerfile for a Python 3.9 FastAPI application that installs dependencies from a requirements.txt file and exposes port 80."*
