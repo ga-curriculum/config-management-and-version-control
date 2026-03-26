@@ -293,7 +293,13 @@ An AI recommendation system requires three interconnected services: a Python Fas
 
 **Lab Objective:** Use Docker Compose to run multiple environments locally for development, testing, and production. This lab builds confidence in managing isolated configurations efficiently.
 
-*Note: Please refer to the dedicated Lab Guide for full instructions, starter configuration files, and troubleshooting steps.*
+> [!NOTE]
+>
+> [Lab: Environment Setup Walkthrough](https://git.generalassemb.ly/ai-systems-engineering-reliability/lab-3-environment-setup-walkthrough)
+> 
+> **Note**: Please refer to the dedicated [Lab Guide](https://git.generalassemb.ly/ai-systems-engineering-reliability/lab-3-environment-setup-walkthrough)
+ for full instructions, architectural constraints, and deliverables.
+
 
 **Required Tools:**
 
